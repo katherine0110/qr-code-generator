@@ -11,7 +11,7 @@
 
 <div class="container">
     <h2>QR Code Generator</h2>
-    <p>Generate a QR code with Logo in your browser.</p>
+    <p>Generate a QR code with a custom center image entirely in your browser.</p>
     
     <div class="input-group">
         <label for="urlInput">Target URL:</label>
@@ -21,6 +21,18 @@
     <div class="input-group">
         <label for="logoInput">Center Image (Logo):</label>
         <input type="file" id="logoInput" accept="image/*">
+    </div>
+
+    <div class="control-row">
+        <div class="input-group flex-1">
+            <label for="logoSizeInput">Logo Size: <span id="sizeValue">20</span>%</label>
+            <input type="range" id="logoSizeInput" min="10" max="30" value="20" step="1">
+        </div>
+        
+        <div class="input-group flex-1">
+            <label for="paddingInput">Logo Padding: <span id="paddingValue">30</span>px</label>
+            <input type="range" id="paddingInput" min="0" max="60" value="30" step="2">
+        </div>
     </div>
 
     <div class="button-group">

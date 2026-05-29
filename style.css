@@ -34,9 +34,27 @@ input[type="text"], input[type="file"] {
     border-radius: 4px;
 }
 
+/* New styling rules for slider layout consistency */
+input[type="range"] {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.control-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.flex-1 {
+    flex: 1;
+    min-width: 200px;
+}
+
 .button-group {
     display: flex;
     gap: 10px;
+    margin-top: 10px;
 }
 
 button {
@@ -67,7 +85,6 @@ button.secondary-btn:hover {
     position: relative;
 }
 
-/* CRITICAL FIX: Forces the canvas display size down while keeping high internal resolution */
 canvas {
     width: 100%;
     max-width: 400px;
