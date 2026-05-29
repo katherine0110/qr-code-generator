@@ -4,16 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Code Generator with Center Logo</title>
-    
-    <link rel="stylesheet" href="style.css">
-    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
     <h2>QR Code Generator</h2>
-    <p>Generate a QR code with a custom center image entirely in your browser.</p>
+    <p>Generate a QR code with Logo in your browser.</p>
     
     <div class="input-group">
         <label for="urlInput">Target URL:</label>
@@ -25,12 +23,17 @@
         <input type="file" id="logoInput" accept="image/*">
     </div>
 
-    <button onclick="generateQR()">Generate QR Code</button>
+    <div class="button-group">
+        <button onclick="generateQR()">Generate QR Code</button>
+        <button class="secondary-btn" onclick="copyQR()">Copy Image</button>
+    </div>
 
     <div id="canvas-container">
         <canvas id="qrCanvas"></canvas>
     </div>
 </div>
+
+<div id="toast" class="toast">QR Code copied to clipboard!</div>
 
 <script src="script.js"></script>
 </body>
