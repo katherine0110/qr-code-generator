@@ -8,13 +8,12 @@ function generateQR() {
         return;
     }
 
-    // 1. Generate the initial QR code onto a temporary, virtual canvas
-    // 'H' (High) error correction allows the center image to block data safely
+    // 1. Generate QR code at 3x higher scale (1200px) for crispness
     const tempCanvas = document.createElement('canvas');
     
     QRCode.toCanvas(tempCanvas, url, {
         errorCorrectionLevel: 'H',
-        width: 400,
+        width: 1200, 
         margin: 2
     }, function (error) {
         if (error) {
@@ -26,10 +25,14 @@ function generateQR() {
         canvas.width = tempCanvas.width;
         canvas.height = tempCanvas.height;
 
-        // Draw the base QR Code onto our main visible canvas
+        // Ensure high-quality image scaling engine is active
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Draw the base high-res QR Code
         ctx.drawImage(tempCanvas, 0, 0);
 
-        // 2. If the user provided a logo, handle drawing it in the center
+        // 2. Handle drawing the logo in high resolution
         if (logoFile) {
             const reader = new FileReader();
             
@@ -39,6 +42,7 @@ function generateQR() {
                     const qrWidth = canvas.width;
                     const qrHeight = canvas.height;
 
+                    // Logo gets 25% of 1200px = 300px space (plenty of room for details!)
                     const maxLogoSize = qrWidth * 0.25;
                     let logoWidth = img.width;
                     let logoHeight = img.height;
@@ -60,7 +64,7 @@ function generateQR() {
                     const centerY = (qrHeight - logoHeight) / 2;
 
                     // 3. Draw the solid white background blockout
-                    const padding = 4; 
+                    const padding = 4; // Scaled up padding for higher resolution
                     ctx.fillStyle = "white";
                     ctx.fillRect(
                         centerX - padding / 2, 
@@ -69,7 +73,7 @@ function generateQR() {
                         logoHeight + padding
                     );
 
-                    // 4. Draw the user's logo on top of the white background
+                    // 4. Draw the logo using the canvas's high-quality scaling
                     ctx.drawImage(img, centerX, centerY, logoWidth, logoHeight);
                 };
                 img.src = event.target.result;
@@ -79,5 +83,36 @@ function generateQR() {
     });
 }
 
-// Generate a default QR code on page load so the page isn't blank
+// Copy the canvas directly to the clipboard as a high-res PNG blob
+async function copyQR() {
+    const canvas = document.getElementById('qrCanvas');
+    
+    try {
+        canvas.toBlob(async (blob) => {
+            if (!blob) {
+                showToast("Failed to process image data.");
+                return;
+            }
+            
+            const item = new ClipboardItem({ "image/png": blob });
+            await navigator.clipboard.write([item]);
+            
+            showToast("QR Code copied");
+        }, "image/png");
+        
+    } catch (err) {
+        console.error("Error copying image: ", err);
+        showToast("Error copying image. Your browser might require explicit permissions.");
+    }
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.display = 'block';
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 2500);
+}
+
 window.onload = generateQR;

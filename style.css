@@ -34,6 +34,11 @@ input[type="text"], input[type="file"] {
     border-radius: 4px;
 }
 
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
 button {
     background-color: #007bff;
     color: white;
@@ -42,21 +47,46 @@ button {
     border-radius: 4px;
     cursor: pointer;
     font-size: 16px;
-    width: 100%;
-    transition: background-color 0.2s ease;
+    flex: 1;
 }
 
 button:hover {
     background-color: #0056b3;
 }
 
-#canvas-container {
-    margin-top: 30px;
+button.secondary-btn {
+    background-color: #28a745;
 }
 
+button.secondary-btn:hover {
+    background-color: #218838;
+}
+
+#canvas-container {
+    margin-top: 30px;
+    position: relative;
+}
+
+/* CRITICAL FIX: Forces the canvas display size down while keeping high internal resolution */
 canvas {
-    max-width: 100%;
+    width: 100%;
+    max-width: 400px;
     height: auto;
     border: 1px solid #eee;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
 }
