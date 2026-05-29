@@ -4,62 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Code Generator with Center Logo</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 20px;
-            text-align: center;
-            background-color: #f9f9f9;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .input-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #333;
-        }
-        input[type="text"], input[type="file"] {
-            width: 100%;
-            padding: 10px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        button {
-            background-color: #007bff;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            width: 100%;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-        #canvas-container {
-            margin-top: 30px;
-        }
-        canvas {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #eee;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-    </style>
 </head>
 <body>
 
@@ -84,92 +32,6 @@
     </div>
 </div>
 
-<script>
-function generateQR() {
-    const url = document.getElementById('urlInput').value;
-    const logoFile = document.getElementById('logoInput').files[0];
-    const canvas = document.getElementById('qrCanvas');
-
-    if (!url) {
-        alert("Please enter a URL");
-        return;
-    }
-
-    // 1. Generate the initial QR code onto a temporary, virtual canvas
-    // We use errorCorrectionLevel: 'H' (High) to allow the center image to block data safely
-    const tempCanvas = document.createElement('canvas');
-    
-    QRCode.toCanvas(tempCanvas, url, {
-        errorCorrectionLevel: 'H',
-        width: 400,
-        margin: 2
-    }, function (error) {
-        if (error) {
-            alert("Error generating QR code: " + error);
-            return;
-        }
-
-        const ctx = canvas.getContext('2d');
-        canvas.width = tempCanvas.width;
-        canvas.height = tempCanvas.height;
-
-        // Draw the base QR Code onto our main visible canvas
-        ctx.drawImage(tempCanvas, 0, 0);
-
-        // 2. If the user provided a logo, handle drawing it in the center
-        if (logoFile) {
-            const reader = new FileReader();
-            
-            reader.onload = function(event) {
-                const img = new Image();
-                img.onload = function() {
-                    const qrWidth = canvas.width;
-                    const qrHeight = canvas.height;
-
-                    // Scale the logo so it doesn't occupy more than 20% of the QR width
-                    const maxLogoSize = qrWidth * 0.2;
-                    let logoWidth = img.width;
-                    let logoHeight = img.height;
-
-                    if (logoWidth > logoHeight) {
-                        if (logoWidth > maxLogoSize) {
-                            logoHeight *= maxLogoSize / logoWidth;
-                            logoWidth = maxLogoSize;
-                        }
-                    } else {
-                        if (logoHeight > maxLogoSize) {
-                            logoWidth *= maxLogoSize / logoHeight;
-                            logoHeight = maxLogoSize;
-                        }
-                    }
-
-                    // Calculate center positions
-                    const centerX = (qrWidth - logoWidth) / 2;
-                    const centerY = (qrHeight - logoHeight) / 2;
-
-                    // 3. Draw the solid white background blockout
-                    const padding = 10; 
-                    ctx.fillStyle = "white";
-                    ctx.fillRect(
-                        centerX - padding / 2, 
-                        centerY - padding / 2, 
-                        logoWidth + padding, 
-                        logoHeight + padding
-                    );
-
-                    // 4. Draw the user's logo on top of the white background
-                    ctx.drawImage(img, centerX, centerY, logoWidth, logoHeight);
-                };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(logoFile);
-        }
-    });
-}
-
-// Generate a default QR code on page load
-window.onload = generateQR;
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>

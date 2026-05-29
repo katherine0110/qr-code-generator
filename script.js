@@ -60,13 +60,13 @@ function generateQR() {
                     const centerY = (qrHeight - logoHeight) / 2;
 
                     // 3. Draw the solid white background blockout
-                    // const padding = 4; 
+                    const padding = 4; 
                     ctx.fillStyle = "white";
                     ctx.fillRect(
-                        centerX, 
-                        centerY, 
-                        logoWidth, 
-                        logoHeight
+                        centerX - padding / 2, 
+                        centerY - padding / 2, 
+                        logoWidth + padding, 
+                        logoHeight + padding
                     );
 
                     // 4. Draw the user's logo on top of the white background
